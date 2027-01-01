@@ -16,14 +16,6 @@ const PHOTOS={
   "https://creativecommons.org/licenses/by-sa/3.0",
   "https://commons.wikimedia.org/wiki/File:Hakko_936_soldering_station_complete.jpeg"
  ],
- "multi": [
-  "Inside solder wire",
-  "Cut end, magnified. The channels hold flux.",
-  "inductiveload",
-  "Public domain",
-  "",
-  "https://commons.wikimedia.org/wiki/File:Multicore_Solder.jpg"
- ],
  "cutter": [
   "Flush cutters",
   "For trimming leads close to the board.",
