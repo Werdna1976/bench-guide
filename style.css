@@ -1,0 +1,48 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17191d);--ink:light-dark(#16181c,#f1efe9);--soft:light-dark(#575c66,#b3b7bf);--mat:light-dark(#eef0f2,#dfe3e7);--grid:#c9ced5;--line:light-dark(#d9dce1,#373b43);--y:#ffcb1f;--red:light-dark(#c4261f,#ff8077);--blue:light-dark(#1957b0,#86b6ff);--tint:light-dark(#fff3c9,#332d17)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,Arial,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,54px);font-weight:700}h2{font-size:clamp(27px,3.2vw,36px);font-weight:700}h3{font-size:21px;font-weight:700}
+p{margin:.6em 0;max-width:68ch}a{color:var(--blue)}ul{padding-left:1.15em;margin:.5em 0}li{margin:.3em 0;max-width:68ch}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:10px;z-index:9}
+.wrap,section{padding:0 max(16px,calc((100vw - 1200px)/2))}
+section{padding-block:clamp(30px,4.5vw,60px)}section+section{border-top:1px solid var(--line)}
+#top{background:#16181c;color:#fff}#top .wrap{display:flex;gap:4px 18px;align-items:center;flex-wrap:wrap;padding-block:6px}
+#top a{color:#fff;text-decoration:none;padding:10px 4px;min-height:44px;display:inline-flex;align-items:center;font-weight:500;font-size:16px}
+#top a.home{font:700 21px "Barlow Semi Condensed",Arial;margin-right:8px}#top a[aria-current]{box-shadow:inset 0 -3px var(--y)}#top a:hover{color:var(--y)}
+.hero{background:var(--y);color:#16181c;border:0}.hero p{font-size:19px}.hero a:not(.btn){color:#16181c}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 44px;align-items:start}
+.mat{background-color:var(--mat);color:#16181c;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:calc(var(--s)*10px) calc(var(--s)*10px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:14px 22px;padding:20px 14px}
+.mat figure{margin:0;text-align:center;font-size:14px;line-height:1.25;max-width:100%}.mat figcaption{background:var(--mat);padding:2px 6px;margin-top:6px;display:inline-block;max-width:190px}
+.mat img{display:block;margin:auto;max-width:100%;height:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:34px 26px;margin-top:22px}
+.card{display:flex;flex-direction:column}.card>.mat{min-height:190px;align-items:center}.card h3{margin-top:14px}.card p{margin:.4em 0}
+.price{font-weight:700;color:var(--red)}.aka{color:var(--soft);font-size:15px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:.5em 0;font-size:16px}dt{color:var(--soft)}dd{margin:0}
+.bars{display:grid;gap:8px;margin-top:20px}.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em;gap:12px;align-items:center;font-size:16px}
+.bar i{display:block;height:18px;background:var(--line);position:relative}.bar i b{position:absolute;top:0;bottom:0;background:var(--y);outline:1px solid #16181c;min-width:6px}.bar span:last-child{font-weight:600}
+@media(max-width:560px){.bar{grid-template-columns:1fr auto;gap:3px 10px;margin-bottom:6px}.bar i{grid-row:2;grid-column:1/-1}}
+table{border-collapse:collapse;width:100%;margin-top:16px}th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--soft)}td:first-child{font-weight:600}
+@media(max-width:640px){thead{display:none}tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:2px 0}td[data-l]::before{content:attr(data-l)": ";color:var(--soft);font-weight:400}}
+.note{background:var(--tint);padding:14px 18px;margin:18px 0}.note p:first-child{margin-top:0}.note p:last-child{margin-bottom:0}
+.btn,button{font:600 16px Barlow,Arial,sans-serif;min-height:44px;padding:9px 16px;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer;border-radius:3px;text-decoration:none;display:inline-flex;align-items:center}
+button[aria-pressed=true],.btn.dark{background:#16181c;color:#fff;border-color:#16181c}:root[data-theme=dark] button[aria-pressed=true]{background:var(--y);color:#16181c}
+@media(prefers-color-scheme:dark){button[aria-pressed=true]{background:var(--y);color:#16181c;border-color:var(--y)}}
+.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:14px 0}
+input,select{font:16px Barlow,Arial,sans-serif;min-height:44px;padding:8px 10px;border:1.5px solid var(--soft);background:var(--bg);color:var(--ink);border-radius:3px;width:100%}label{font-weight:600;font-size:16px;display:block}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.out{font:700 30px "Barlow Semi Condensed",Arial;margin:12px 0 4px}
+.draw{background:var(--mat);color:#16181c}.draw svg,svg.d{display:block;width:100%;height:auto}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:24px;margin-top:20px;padding:0;list-style:none}.steps h3{margin-top:12px}
+.scroll{overflow-x:auto}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:6px 34px;list-style:none;padding:0}.links a{font-weight:600}
+.idea{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px}.idea p{margin:.2em 0}.meta{color:var(--soft);font-size:15px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:0 40px}
+footer{background:#16181c;color:#d9dce1;font-size:15px;padding-block:28px}footer a{color:#fff}
+[hidden]{display:none!important}
+@media print{#top,button{display:none}}
+h2+.two,h2+.steps{margin-top:16px}
+.idea button{align-self:start;width:44px;padding:0;justify-content:center;font-size:20px}
+.cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,275px),1fr))}
+#joints{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.hero button[aria-pressed=true],:root[data-theme=dark] .hero button[aria-pressed=true]{background:#16181c;color:#fff;border-color:#16181c}

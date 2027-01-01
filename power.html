@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Power: batteries and supplies</title><meta name="description" content="Batteries, adapters, regulators and chargers for electronics projects, with a battery runtime calculator.">
+<link rel="icon" href="parts/led.svg"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@700&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<main id="main">
+<section class="hero"><div class="two"><div><h1>Power: where most mystery bugs come from</h1><p>If a project can sit near an outlet, use a USB adapter and move on. Go to batteries only when it has to move or hang where there is no cord.</p></div><div><h3>Three numbers</h3><dl style="font-size:17px"><dt style="color:inherit"><b>Volts</b></dt><dd>Must match the part. Too high kills it.</dd><dt style="color:inherit"><b>Amps</b></dt><dd>The supply's rating is a limit, not a push. Bigger is fine.</dd><dt style="color:inherit"><b>mAh</b></dt><dd>How much a battery holds. 1,000 mAh gives 100 mA for about 10 hours.</dd></dl></div></div></section>
+<section><h2>Sources</h2><div class="cards" id="a"></div></section>
+<section><h2>Converting and charging</h2><div class="cards" id="b"></div></section>
+<section><h2>What things draw</h2><div class="bars" id="draw"></div><p class="aka">Typical figures, useful for sizing a supply. Check the part's own sheet before you depend on one.</p></section>
+<section><h2>How long will the battery last?</h2><div class="two"><div>
+<p><label for="cap">Battery size, mAh</label><input id="cap" type="number" min="1" value="1200"></p>
+<p><label for="on">Current while awake, mA</label><input id="on" type="number" min="0" value="120"></p>
+<p><label for="sec">Seconds awake each time</label><input id="sec" type="number" min="0" value="5"></p>
+<p><label for="ev">Minutes between wake-ups</label><input id="ev" type="number" min="0.1" step="any" value="15"></p>
+<p><label for="sl">Current while asleep, mA</label><input id="sl" type="number" min="0" step="any" value="0.1"></p></div>
+<div><p class="out" id="life" aria-live="polite"></p><p id="why"></p><p>Assumes 80% of the rated capacity is usable. Cold weather and old cells cut it further.</p><p>Try setting "minutes between" to 60, then sleep current to 5. Many boards keep a power light or USB chip awake, and that small drain often matters more than the Wi-Fi.</p></div></div></section>
+<section><h2>Lithium battery rules</h2><p>These cells hold enough energy to start a fire. They are safe when treated as follows.</p><div class="two"><div><h3>Always</h3><ul><li>Charge with a charger made for lithium, at 4.2 V for standard cells.</li><li>Buy cells with a protection circuit built in.</li><li>Check red and black against your board before plugging in. Connector wiring is not standardized.</li><li>Charge where you can see it, on a surface that does not burn.</li></ul></div><div><h3>Never</h3><ul><li>Solder directly to a round cell. Use a holder.</li><li>Use a cell that is swollen, dented, hot or smells sweet. Tape its contacts and take it to battery recycling.</li><li>Wire loose cells together. Buy a matched pack.</li><li>Let a cell fall below 3.0 V, or charge it below freezing.</li></ul></div></div></section>
+<div class="wrap"><div class="note"><p><strong>Household current is off limits for home-built circuits.</strong> Power projects from a certified adapter, and switch lamps or appliances with a ready-made smart plug. You lose nothing and remove the one hazard here that can kill someone.</p></div></div>
+</main><script src="dims.js"></script><script src="site.js"></script><script>{
+cards('#a',[
+{k:'wall',n:'USB or wall adapter',lo:8,hi:15,est:1,t:'5 V is the standard. A 2 A adapter runs any small board. LED strips and a Raspberry Pi need more: a Pi 5 wants 5 A.',tip:'Cheap long cables lose voltage. Random restarts often mean a bad cable.'},
+{k:'bank',n:'Phone power bank',lo:15,hi:40,est:1,t:'The safest portable supply, and the charger is built in.',tip:'Many switch off when a project draws very little. Look for a low-current mode.'},
+{k:'lipo',n:'Flat lithium pack',lo:5,hi:20,est:1,t:'3.7 V, light and thin, 100 to 3,000 mAh. The usual choice for small rechargeable builds.',tip:'Soft sides. Give it a case with no sharp edges or screws behind it.'},
+{k:'cell18650',n:'Round lithium cell (18650)',lo:5,hi:10,est:1,t:'3.7 V and 2,500 to 3,500 mAh. Tough, cheap per hour, replaceable.',tip:'Claims above about 3,600 mAh are false. Buy from a battery specialist.'},
+{k:'aa',n:'AA batteries',lo:1,hi:3,est:1,t:'1.5 V each, or 1.2 V rechargeable. Use three or four together. The simplest safe choice for toys and small robots.',tip:'Price is per cell. Rechargeable ones handle motors better.'},
+{k:'coin',n:'Coin cell',lo:1,hi:1,est:1,t:'3 V and about 220 mAh. Runs a clock chip or a Bluetooth sensor for months.',tip:'Cannot run Wi-Fi or motors. Dangerous if swallowed, so use a holder that screws shut.'},
+{k:'nine',n:'9 V battery',lo:3,hi:5,est:1,t:'Common in old kits. Skip it.',tip:'It holds little energy and sags as soon as a motor starts.'},
+{k:'solar',n:'Solar panel',lo:5,hi:25,est:1,t:'Keeps an outdoor sensor charged if the sensor sleeps most of the time.',tip:'Expect a small fraction of the printed rating in winter or shade.'}],2);
+cards('#b',[
+{k:'buck',n:'Step-down converter',lo:1,hi:8,est:1,t:'Turns 12 V into 5 V efficiently. Lets one supply feed both motors and electronics.',tip:'Set the output with a multimeter before connecting anything to it.'},
+{k:'charger',n:'Lithium charger board',lo:1,hi:8,est:1,t:'Charges one 3.7 V cell from USB. Many small boards already include this.',tip:'The default rate may be too fast for cells under 1,000 mAh.'},
+{k:'jst',n:'Battery plug',lo:1,hi:2,est:1,t:'Small two-wire plug used by flat packs.',tip:'Sellers disagree on which side is positive. Check every time.'}],2.6);
+const D=[['Sleeping Wi-Fi chip',.01,'0.01 mA'],['One LED',10,'10 mA'],['Temperature sensor',1,'under 1 mA'],['Wi-Fi board, connected',100,'80 to 150 mA'],['Wi-Fi board, peak burst',500,'500 mA'],['Small servo, straining',700,'700 mA'],['30 color LEDs, full white',1800,'1.8 A'],['Raspberry Pi 5, maximum',5000,'5 A']].sort((a,b)=>a[1]-b[1]);
+$('#draw').innerHTML=D.map(([n,v,t])=>'<div class="bar"><span>'+n+'</span><i><b style="left:0;width:'+(Math.log10(v/.005)/Math.log10(1e6)*100)+'%"></b></i><span>'+t+'</span></div>').join('');
+const ids=['cap','on','sec','ev','sl'];
+const calc=()=>{const[c,on,s,m,sl]=ids.map(i=>Math.max(0,+$('#'+i).value||0)),T=m*60,life=$('#life'),why=$('#why');why.textContent='';
+if(!c||!T)return life.textContent='Enter a battery size and an interval.';if(s>T)return life.textContent='It cannot be awake longer than the interval.';
+const a=(on*s+sl*(T-s))/T;if(!a)return life.textContent='Enter some current draw.';const h=c*.8/a,d=h/24;
+life.textContent=d<2?'About '+(h<10?h.toFixed(1):Math.round(h))+' hours':d<90?'About '+Math.round(d)+' days':d<730?'About '+Math.round(d/30.4)+' months':'Over 2 years on paper';
+why.textContent='Average draw is '+a.toFixed(a<1?2:1)+' mA. Sleeping uses '+Math.round(sl*(T-s)/T/a*100)+'% of the battery.'+(d>=730?' At this point the cell\u2019s own aging sets the limit.':'')};
+ids.forEach(i=>$('#'+i).addEventListener('input',calc));calc()}</script>
+</body></html>

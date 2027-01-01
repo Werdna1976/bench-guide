@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Other standard parts</title><meta name="description" content="Motors, displays, lights, switches, basic components, connectors, boards and cases, with pictures at scale and prices.">
+<link rel="icon" href="parts/led.svg"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@700&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<main id="main">
+<section class="hero"><div class="two"><div><h1>Everything else on the shelf</h1><p>Motors, screens, lights, buttons and the small parts that join them. The rule that ties this page together: a board's pin is a signal, not a power source. Anything that moves, heats or glows brightly gets its own supply.</p></div><div><h3>Jump to</h3><ul><li><a href="#move">Things that move</a></li><li><a href="#show">Things that show and sound</a></li><li><a href="#touch">Buttons and knobs</a></li><li><a href="#switch">Switching bigger loads</a></li><li><a href="#small">Small components</a></li><li><a href="#join">Joining it together</a></li><li><a href="#case">Cases and 3D printing</a></li></ul></div></div></section>
+<section id="move"><h2>Things that move</h2><div class="cards" id="a"></div></section>
+<section id="show"><h2>Things that show and sound</h2><div class="cards" id="b"></div></section>
+<section id="touch"><h2>Buttons and knobs</h2><div class="cards" id="c"></div></section>
+<section id="switch"><h2>Switching bigger loads</h2><div class="cards" id="d"></div></section>
+<section id="small"><h2>Small components</h2><p>Buy these as an assortment kit for about $15 to $25. It covers years of projects.</p><div class="cards" id="e"></div></section>
+<section id="join"><h2>Joining it together</h2><div class="cards" id="f"></div></section>
+<section id="case"><h2>Cases and 3D printing</h2><div class="two"><div><h3>Three ways to house a project</h3><ul><li><strong>Ready-made plastic box</strong>, ≈ $5 to $15. Drill holes for cables. Best for outdoors if it carries an IP65 rating.</li><li><strong>Print someone's design.</strong> Search the exact board name plus "case". Popular boards have hundreds.</li><li><strong>Adjustable design.</strong> Type in your board's measurements and it builds the box. The best fit for odd combinations of parts.</li></ul>
+<h3>Where to find models</h3><ul><li><a href="https://makerworld.com/en/models/3060310-parametric-electronics-enclosure-case-generator">MakerWorld adjustable electronics box</a></li><li><a href="https://makerworld.com/en/collections/20864046-electronics-enclosures">MakerWorld electronics enclosures</a></li><li><a href="https://www.printables.com">Printables</a>, strong on practical parts</li><li><a href="https://www.thingiverse.com">Thingiverse</a>, the oldest and largest pile, uneven quality</li></ul></div>
+<div><h3>Designing your own</h3><ul><li>Measure the real board with calipers. Listings are often off by a millimeter.</li><li>Leave about 0.3 mm of gap on every side of a board, and 0.5 mm or more around a USB plug's rubber body.</li><li>Print a thin slice with just the ports first. It takes ten minutes and catches most mistakes.</li><li>Keep metal and batteries away from the antenna end of a Wi-Fi board.</li><li>Put vents low and high if anything inside gets warm, and keep the temperature sensor outside the warm zone.</li></ul>
+<h3>Which plastic</h3><ul><li><strong>PLA</strong> for anything indoors. It softens in a hot car.</li><li><strong>PETG</strong> for outdoors, near heat, or parts that flex.</li><li><strong>TPU</strong> for bumpers, feet and seals.</li><li>Skip ABS and ASA on an open-frame printer. They need an enclosed, heated one.</li></ul></div></div></section>
+</main><script src="dims.js"></script><script src="site.js"></script><script>{
+cards('#a',[
+{k:'servo',n:'Servo',lo:2,hi:20,est:1,t:'Turns to an exact angle and holds it. Used for arms, latches, eyes and steering.',tip:'Even a tiny one can pull 700 mA when straining. Never run it from the board.'},
+{k:'ttmotor',n:'Geared motor',lo:2,hi:15,est:1,t:'Spins continuously with useful force. The yellow one drives most beginner robots.',tip:'Needs a motor driver board between it and the controller.'},
+{k:'stepper',n:'Stepper motor',lo:8,hi:20,est:1,t:'Moves in exact small steps and holds position. Drives 3D printers, sliders and clocks.',tip:'Draws power while standing still, so it is a poor match for batteries.'},
+{k:'brushless',n:'Brushless motor',lo:8,hi:30,est:1,t:'Light, fast and powerful. Flies drones.',tip:'Needs its own speed controller. Take propellers off for every bench test.'}],1.9);
+cards('#b',[
+{k:'oled',n:'Small OLED screen',lo:3,hi:18,est:1,t:'Crisp white text on black, two data wires. The best first screen.',tip:'A static image slowly burns in. Dim it or move it.'},
+{k:'lcd',n:'Two-line text display',lo:3,hi:12,est:1,t:'Retro, readable and large.',tip:'Get the version with the small I2C board on the back. It saves about ten wires.'},
+{k:'tft',n:'Color touchscreen',lo:8,hi:30,est:1,t:'Graphs, menus and pictures.',tip:'Uses many pins. A board with the screen built in is easier.'},
+{k:'epaper',n:'E-paper display',lo:12,hi:45,est:1,t:'Looks printed, readable in sun, keeps its image with the power off.',tip:'Takes one to fifteen seconds to change, so no animation.'},
+{k:'strip',n:'Color LED strip',lo:10,hi:30,est:1,t:'Each light is set separately with one data wire. The most fun per dollar on this page.',tip:'Allow 60 mA per light at full white. Match a 5 V strip with a 5 V supply.'},
+{k:['led','rgb','seg'],n:'Single LEDs and digits',lo:1,hi:5,est:1,t:'Status lights and clock digits.',tip:'Every LED needs a resistor. The long leg goes to positive.'},
+{k:['speaker','buzzer'],n:'Speaker and buzzer',lo:1,hi:10,est:1,t:'A buzzer beeps from a pin. A speaker plays voice and music through a small amplifier board.',tip:'Look for an "I2S amplifier", about $5, to go with a Wi-Fi board.'}],1.9);
+cards('#c',[
+{k:'btn',n:'Push button',lo:1,hi:5,est:1,t:'A handful costs about a dollar.',tip:'One press can register several times. Ignore changes for 30 ms in code.'},
+{k:['pot','enc'],n:'Knobs',lo:1,hi:5,est:1,t:'The left type has end stops and reads as a position. The right type spins forever and clicks.',tip:'Use the clicking kind for menus, the other for volume.'},
+{k:'joy',n:'Thumb joystick',lo:2,hi:6,est:1,t:'Two directions plus a press, for robots and games.',tip:'The center is never exactly in the middle. Leave a dead zone.'},
+{k:'toggle',n:'Switch',lo:1,hi:3,est:1,t:'A real power switch makes a battery project feel finished.',tip:'Put it in the red battery wire.'}],2.8);
+cards('#d',[
+{k:['mosfet','transistor'],n:'Transistor',lo:1,hi:5,est:1,t:'An electronic valve. A small pin signal turns a larger current on and off, silently and fast. Use one for LED strips, fans and pumps.',tip:'Choose a "logic level" type so 3.3 V opens it fully.'},
+{k:'relaymod',n:'Relay board',lo:2,hi:8,est:1,t:'A switch moved by a magnet, with a click. Handles garage door buttons, sprinkler valves and other low-voltage circuits.',tip:'Keep it under 30 V. For household current, use a certified smart plug.'},
+{k:'driver',n:'Motor driver',lo:2,hi:10,est:1,t:'Lets a board control motor speed and direction.',tip:'Set the current limit before the first run, and never unplug a motor while it is powered.'}],2.6);
+cards('#e',[
+{k:'res',n:'Resistor',lo:1,hi:2,est:1,t:'Limits current. Stripes give the value. 220 Ω, 1 kΩ, 4.7 kΩ and 10 kΩ cover most builds.',tip:'Works either way around. Check the value with a multimeter instead of squinting.'},
+{k:['ccap','ecap'],n:'Capacitor',lo:1,hi:2,est:1,t:'A tiny reservoir that smooths power. Put a small one by each chip and a big one by motors and LED strips.',tip:'The can type has a stripe marking negative. Reversed, it can burst.'},
+{k:'diode',n:'Diode',lo:1,hi:2,est:1,t:'A one-way valve. Protects a transistor from the kick of a motor or relay coil.',tip:'The stripe end faces positive when used for that job.'},
+{k:'dip',n:'Chips',lo:1,hi:10,est:1,t:'Ready-made functions such as timers, amplifiers and pin expanders.',tip:'The notch or dot marks pin 1. Solder a socket and plug the chip in.'}],3.6);
+cards('#f',[
+{k:'half',n:'Breadboard',lo:3,hi:7,t:'Push parts in, pull them out, no solder. <a href="prototype.html">See how it connects inside</a>.',tip:'Not for motors or anything above about 1 A.'},
+{k:'jump',n:'Jumper wires',lo:4,hi:10,est:1,t:'Pin-to-pin, pin-to-socket and socket-to-socket. Get all three.',tip:'Use red for power and black for ground, every time.'},
+{k:'perf',n:'Perfboard',lo:1,hi:5,est:1,t:'A plain board of holes for soldering the permanent version.',tip:'Solderable breadboards copy the breadboard layout exactly, which is easier.'},
+{k:'header',n:'Pin headers',lo:1,hi:5,est:1,t:'Snap to length. They make boards and modules pluggable.',tip:'Solder sockets to your board, not the module itself. You will want it back.'},
+{k:'term',n:'Screw terminals',lo:1,hi:5,est:1,t:'Join thicker wires with a screwdriver.',tip:'Tug every wire after tightening.'},
+{k:'shrink',n:'Heat-shrink tubing',lo:5,hi:12,est:1,t:'Slides over a joint and shrinks tight with heat. Far better than tape.',tip:'Put it on the wire before you solder. Everyone forgets once.'}],2.1);
+}</script>
+</body></html>

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project ideas</title><meta name="description" content="An idea bank of electronics and robotics projects by category, with difficulty, cost, board type and skills.">
+<link rel="icon" href="parts/led.svg"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@700&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<main id="main">
+<section class="hero"><div class="two"><div><h1>Project ideas</h1><p>Popular builds worth copying, then bending into something of your own. Star the ones you like to keep a shortlist in this browser.</p></div><div><h3>Three good first builds</h3><ul><li><strong>Wi-Fi clock.</strong> Useful the day it is done, and needs only a screen.</li><li><strong>Room comfort sensor.</strong> Teaches sensors, Wi-Fi and a web page.</li><li><strong>Color lamp with a printed shade.</strong> Looks great, and the code is a playground.</li></ul></div></div></section>
+<section><div class="two" style="align-items:end"><p><label for="q">Search</label><input id="q" type="search" placeholder="clock, garden, camera"></p><p><label for="lv">Difficulty</label><select id="lv"><option value="0">Any<option value="1">Weekend: a day or two<option value="2">Project: a few weekends<option value="3">Challenge: a month or more</select></p><p><label for="mx">Parts budget</label><select id="mx"><option value="9999">Any<option value="25">Under $25<option value="60">Under $60<option value="150">Under $150</select></p></div>
+<div class="row"><button id="ns" aria-pressed="false">No soldering</button><button id="pr" aria-pressed="false">Uses a 3D printer</button><button id="st" aria-pressed="false">My shortlist</button><button id="sur">Surprise me</button></div><p id="count" aria-live="polite"></p><p class="aka">Costs are ballpark figures for parts only, not tools. "No soldering" assumes you buy boards with pins attached.</p></section>
+<div id="list"></div>
+</main><script src="dims.js"></script><script src="site.js"></script><script src="projects.js"></script>
+</body></html>

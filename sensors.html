@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sensors: how projects notice things</title><meta name="description" content="Common electronics sensors by what they detect, with pictures at scale, prices and pitfalls.">
+<link rel="icon" href="parts/led.svg"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@700&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<main id="main">
+<section class="hero"><div class="two"><div><h1>Sensors: how a project notices things</h1><p>Most cost $1 to $10. Choose by what you need to know, then check two things: that it runs at 3.3 V, and that it uses I2C if you want several on the same two wires.</p></div><div id="ref"></div></div></section>
+<section><h2>The air and the weather</h2><div class="cards" id="a"></div></section>
+<section><h2>People and distance</h2><div class="cards" id="b"></div></section>
+<section><h2>Movement, place and force</h2><div class="cards" id="c"></div></section>
+<section><h2>Light, sound, water and electricity</h2><div class="cards" id="d"></div></section>
+<section><h2>Buying tips that save a return</h2><ul><li>Prices here are for generic modules from overseas sellers. US hobby shops charge two to five times more, and include documentation, tested parts and fast shipping. For a first sensor, pay it.</li><li>Look for the word "module" or "breakout". A bare sensor chip is a speck you cannot solder by hand.</li><li>Look for boards with a small white plug labeled Qwiic or STEMMA QT. They snap together with no soldering.</li><li>Buy two of anything under $5. Swapping in the spare is the fastest test there is.</li></ul></section>
+</main><script src="dims.js"></script><script src="site.js"></script><script>
+$('#ref').innerHTML=mat([['env','Temperature'],['pir','Motion'],['sonar','Distance'],['quarter','Quarter'],['gps','GPS']],2.6)+'<p style="font-size:15px">Grid squares are 1 cm.</p>';
+cards('#a',[
+{k:['dht','env'],n:'Temperature and humidity',lo:1,hi:4,t:'The classic first sensor. The tiny board on the right is newer, more accurate and no harder to use than the white one. Some add air pressure, which helps predict weather.',tip:'Mount it away from the board. A Wi-Fi chip warms its own case by several degrees.'},
+{k:'probe',n:'Waterproof temperature probe',lo:1,hi:2,t:'A sealed steel tip on a cable, for aquariums, freezers, soil and brewing.',tip:'Needs one 4.7 kΩ resistor between its data and power wires.'},
+{k:'co2',n:'Carbon dioxide',lo:8,hi:20,t:'Shows when a bedroom or office gets stuffy. Readings change as people enter a room, which makes it satisfying to watch.',tip:'Cheaper "eCO2" sensors only guess from other gases. Look for a true CO2 type.'},
+{k:'gas',n:'Gas and smoke',lo:1,hi:2,t:'Reacts to alcohol, cooking gas or smoke. Good for experiments.',tip:'It runs hot and is not a safety device. Keep certified smoke and carbon monoxide alarms.'}],2.6);
+cards('#b',[
+{k:'pir',n:'Motion (passive infrared)',lo:1,hi:2,t:'Notices warm bodies moving, like a porch light does. Sips power, so it suits batteries.',tip:'Someone sitting still becomes invisible to it.'},
+{k:'radar',n:'Presence radar',lo:2,hi:15,t:'Detects a person who is only breathing. Lights stay on while you read.',tip:'It sees through thin walls and notices fans. Plan on an evening of tuning.'},
+{k:'sonar',n:'Distance by sound',lo:1,hi:2,t:'Measures from about 1 inch to 10 feet by timing an echo. Standard eyes for a first robot.',tip:'Many versions answer at 5 V. Use two resistors to lower that before a 3.3 V board.'},
+{k:'tof',n:'Distance by laser',lo:1,hi:5,t:'Times a pulse of invisible light. Smaller and more exact than sound, with a range of 3 to 13 feet.',tip:'Bright sun and black surfaces cut the range.'},
+{k:'cam',n:'Camera',lo:7,hi:65,est:1,t:'Cheap ones come attached to a Wi-Fi board. Better ones plug into a single-board computer.',tip:'Recognizing things takes far more computing than taking pictures.'}],2.6);
+cards('#c',[
+{k:'imu',n:'Tilt and motion',lo:1,hi:2,t:'Feels gravity, turning and shaking. Used in balancing robots, game controllers and step counters.',tip:'Readings drift. Use a library that blends its two sensors together.'},
+{k:'gps',n:'Location',lo:3,hi:5,t:'Gives position, speed and very exact time.',tip:'Needs a view of the sky. The first fix can take several minutes.'},
+{k:['load','hx'],n:'Weight',lo:1,hi:4,t:'A metal bar that bends slightly, plus an amplifier board. Used for pet feeders, beehives and coffee scales.',tip:'One end must be fixed and the other free, or it reads nothing useful.'}],2.1);
+cards('#d',[
+{k:'light',n:'Light level',lo:1,hi:3,t:'Turns things on at dusk or dims a display at night.',tip:'The digital versions report real units. The simple ones only report brighter or darker.'},
+{k:'mic',n:'Sound',lo:1,hi:5,est:1,t:'This type reacts to claps and loudness.',tip:'For voice or music, buy an "I2S microphone" instead.'},
+{k:'soil',n:'Soil moisture',lo:1,hi:2,t:'Tells you when to water. Choose the "capacitive" type with no bare metal.',tip:'The older two-prong type corrodes within weeks. Seal the top edge of this one.'},
+{k:'clamp',n:'Electrical use',lo:3,hi:6,t:'Clips around one insulated wire and senses current without touching metal.',tip:'Household wiring sits inside the panel. Have an electrician place it, or measure at a plug-in meter.'}],2.1);
+</script>
+</body></html>

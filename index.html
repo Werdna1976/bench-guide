@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bench Guide</title><meta name="claude:search" content="A multi-page beginner guide to home electronics and robotics. Browse microcontroller boards, sensors, power and parts drawn to scale with prices, learn breadboarding and soldering from diagrams, and filter a bank of project ideas. Bold yellow pages with parts on a centimeter grid. Also a maker handbook or electronics reference."><meta name="description" content="A plain guide to home electronics and robotics: what the parts are, how to build with them, and what to make.">
+<link rel="icon" href="parts/led.svg"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@700&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<main id="main">
+<section class="hero"><div class="two"><div><h1>Pick a part, learn the skill, build the thing</h1>
+<p>A plain guide to home electronics and robotics: what the parts are, how big they are, what they cost, and how to use them without letting the smoke out.</p>
+<div class="row"><a class="btn dark" href="boards.html">Start with the boards</a><a class="btn" href="projects.html">Browse project ideas</a></div></div>
+<div id="hero"></div></div></section>
+<section><h2>The short version</h2><div class="two"><div>
+<p>Buy a Wi-Fi board (the ESP32 family) for most projects. It costs less than lunch, has Wi-Fi and Bluetooth built in, and takes the same Arduino code most tutorials use.</p>
+<p>Add a Raspberry Pi only when a project needs a full computer: a camera doing recognition, a database, a screen with a desktop.</p></div><div>
+<p>Spend first on a multimeter, then on a temperature-controlled soldering iron. Those two tools decide how frustrating the hobby is.</p>
+<p>Build everything on a breadboard first. Solder only once it has worked for a day.</p></div></div></section>
+<section><h2>A good first weekend</h2><ol class="steps">
+<li><h3>Blink an LED</h3><p>Proves the cable, the driver and the upload all work. Most first-day trouble is a USB cable that only carries power.</p></li>
+<li><h3>Read a sensor</h3><p>Wire a temperature sensor to the same board and print the reading to the screen.</p></li>
+<li><h3>Put it on Wi-Fi</h3><p>Serve the reading as a small web page and open it on a phone.</p></li>
+<li><h3>Give it a case</h3><p>Print a box with a cable opening. Now it is a product on a shelf, not a science project.</p></li></ol>
+<p><a href="prototype.html">How to do each step</a> and <a href="lab.html">what to buy first</a>.</p></section>
+<section><h2>What is in here</h2><div class="two"><div><h3>Hardware</h3><ul><li><a href="boards.html">Boards</a>: the brains, from $5 to $400</li><li><a href="sensors.html">Sensors</a>: how a project notices the world</li><li><a href="power.html">Power</a>: batteries, adapters, and a runtime calculator</li><li><a href="parts.html">Other parts</a>: motors, screens, lights, connectors, cases</li></ul></div>
+<div><h3>How to</h3><ul><li><a href="lab.html">Home lab</a>: three benches with prices</li><li><a href="prototype.html">Prototyping</a>: breadboards, code, testing, and not frying things</li><li><a href="solder.html">Soldering</a>: pictures, rules, and which iron and solder</li></ul></div>
+<div><h3>Ideas</h3><ul><li><a href="projects.html">Project ideas</a>: 87 builds sorted by type, difficulty and cost</li></ul><p class="aka">Planned next: step-by-step tutorials, shopping lists built from an idea, and a build planner.</p></div></div></section>
+</main><script src="dims.js"></script><script src="site.js"></script><script>
+$('#hero').innerHTML=mat([['uno','Learning board'],['esp32','Wi-Fi board'],['thumb','Thumb-size board'],['sonar','Distance sensor'],['servo','Servo motor'],['lipo','Battery'],['quarter','Quarter'],['led','LED']],2.3)+'<p class="aka" style="color:#16181c;font-size:15px">All drawn at the same scale. Each grid square is 1 cm.</p>';
+</script>
+</body></html>
