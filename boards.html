@@ -7,16 +7,20 @@
 <main id="main">
 <section class="hero"><div class="two"><div><h1>Boards: the brain of the project</h1>
 <p>Start with a Wi-Fi board unless something below rules it out. Speed rarely matters. Radio, battery life and whether you need a full computer decide it.</p></div>
-<div><h3>Two different animals</h3><p><strong>A microcontroller</strong> runs one program, starts instantly, and survives having its plug pulled. It costs $5 to $30.</p><p><strong>A single-board computer</strong> runs Linux, like a small PC. It can do far more at once, but it boots slowly, draws more power, and needs to be shut down properly.</p></div></div></section>
+<div><h3>Two different animals</h3><p><strong>A microcontroller</strong> runs one program, starts instantly, and survives having its plug pulled. Most boards cost $5 to $30, and a bare chip can cost pennies.</p><p><strong>A single-board computer</strong> runs Linux, like a small PC. It can do far more at once, but it boots slowly, draws more power, and needs to be shut down properly.</p></div></div></section>
 <section><h2>How big they are</h2><p>Every board at one scale, with a bank card for reference. Each grid square is 1 cm.</p><div id="sizes"></div></section>
+<section><h2>Real boards up close</h2><div class="photos" data-photos="uno pi esp c6"></div></section>
 <section><h2>What they cost</h2><p>The scale is stretched so cheap boards stay readable: each step right multiplies the price.</p><div class="bars" id="bars"></div>
 <div class="note"><p><strong>Raspberry Pi prices jumped in 2026.</strong> Memory got expensive, so the 1 GB models stayed at $35 to $45 while an 8 GB Pi 5 went to about $180. Buy the smallest memory that does the job. The best-known AI board also rose, from $249 to $399.</p></div></section>
 <section><h2>If you want to...</h2><table><thead><tr><th>Goal</th><th>Use</th><th>Why</th></tr></thead><tbody>
 <tr><td>Follow a beginner book step by step</td><td>Learning board</td><td>Every lesson assumes one, and its 5 V pins forgive more</td></tr>
 <tr><td>Build almost any home gadget</td><td>Wi-Fi board</td><td>Cheap enough to leave inside the finished thing</td></tr>
+<tr><td>Start today with no wiring at all</td><td>Classroom board</td><td>Sensors, lights and buttons are built in</td></tr>
 <tr><td>Hide it in something tiny</td><td>Thumb-size board</td><td>Same chips, fewer pins</td></tr>
-<tr><td>Run for a year on a coin cell</td><td>Bluetooth low-power board</td><td>Wi-Fi drains small batteries</td></tr>
+<tr><td>Shrink a simple gadget, or make 20 of them</td><td>Tiny chip</td><td>A dollar or so each, and it sips power</td></tr>
+<tr><td>Run wirelessly for a year on a coin cell</td><td>Bluetooth low-power board</td><td>Wi-Fi drains small batteries</td></tr>
 <tr><td>Send a message a mile with no internet</td><td>Long-range radio board</td><td>LoRa trades speed for distance</td></tr>
+<tr><td>Report from somewhere with no Wi-Fi</td><td>Cellular board</td><td>Uses the phone network, with a data plan</td></tr>
 <tr><td>Recognize faces, pets or objects</td><td>Single-board computer</td><td>Add an AI computer only for live video with large models</td></tr>
 <tr><td>Spin motors smoothly and precisely</td><td>Motor-control board</td><td>Timers and inputs built for the purpose</td></tr>
 </tbody></table></section>
@@ -29,5 +33,5 @@
 <dt>Logic level</dt><dd>The voltage pins speak, 3.3 V or 5 V. Mixing them is a common way to kill a board.</dd>
 <dt>PWM</dt><dd>Fast on-off switching that dims lights and sets motor speed.</dd>
 <dt>I2C, SPI, UART</dt><dd>Three ways chips talk. I2C uses two shared wires for many sensors, SPI is faster for screens, UART links two devices.</dd></dl></section>
-</main><script src="dims.js"></script><script src="site.js"></script><script src="boards.js"></script>
+</main><script src="dims.js"></script><script src="site.js"></script><script src="photos.js"></script><script src="boards.js"></script>
 </body></html>
